@@ -1,0 +1,49 @@
+<section class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2 text-center">Counter Dashboard</h1>
+        <p class="text-center text-gray-600 mb-8">Manage your counters</p>
+
+        <div class="flex gap-4 mb-8 justify-center flex-wrap">
+            <button type="button"
+                    (click)="incrementAll()"
+                    class="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold py-2 px-6 rounded-lg transition-colors duration-150">
+                Increment All
+            </button>
+            <button type="button"
+                    (click)="resetAll()"
+                    class="bg-yellow-600 hover:bg-yellow-700 active:bg-yellow-800 text-white font-bold py-2 px-6 rounded-lg transition-colors duration-150">
+                Reset All
+            </button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <p class="text-gray-600 text-sm font-semibold mb-2">Total</p>
+                <p class="text-3xl font-bold text-blue-600">{{ total() }}</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <p class="text-gray-600 text-sm font-semibold mb-2">Average</p>
+                <p class="text-3xl font-bold text-green-600">{{ average() | number: '1.1-1' }}</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <p class="text-gray-600 text-sm font-semibold mb-2">Highest</p>
+                <p class="text-3xl font-bold text-purple-600">{{ highest() }}</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <p class="text-gray-600 text-sm font-semibold mb-2">Lowest</p>
+                <p class="text-3xl font-bold text-orange-600">{{ lowest() }}</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @for (counter of counters(); track counter.id) {
+                <app-counter
+                    [counter]="counter"
+                    (increment)="increment(counter.id)"
+                    (decrement)="decrement(counter.id)"
+                    (reset)="reset(counter.id)"
+                ></app-counter>
+            }
+        </div>
+    </div>
+</section>
